@@ -90,7 +90,7 @@ UnlimitedAmmo()
     }
 }
 
-BetterUnlimitedAmmo(val)
+BetterUnlimitedAmmo()
 {
     self.betterUnlimitedAmmo = isDefined(self.betterUnlimitedAmmo) ? undefined : true;
     if(isDefined(self.betterUnlimitedAmmo))
@@ -109,30 +109,8 @@ BetterUnlimitedAmmo(val)
                     }
                 } 
                 else {
-                    if(val == "Reload"){
-                        //check if weapon is a shield
-                        switch(weapon.name){ 
-                            case "zhield_dw":
-                            case "zhield_riot_dw":
-                            case "zhield_zword_dw":
-                            case "zhield_spectral_dw":
-                            case "zhield_zpear_dw":
-                            case "zhield_dw_upgraded":
-                            case "zhield_riot_dw_upgraded":
-                            case "zhield_zword_dw_upgraded":
-                            case "zhield_spectral_dw_upgraded":
-                            case "zhield_zpear_dw_upgraded":
-                                self giveMaxAmmo(weapon); //need to do this or shield ammo will always be set to 0 for some reason...
-                                break;
-                            default: //set ammo stock to max for designated weapon if not a shield
-                                self setWeaponAmmoStock(weapon, weapon.maxammo);                                 
-                                break;
-                        }
-                    } 
-                    else {
                         self giveMaxAmmo(weapon);
                         self SetWeaponAmmoClip(weapon, weapon.clipsize);
-                    }
                 }
             }
             wait .05;
@@ -216,13 +194,15 @@ UnlimitedSprint()
 PSpeed()
 {
     self.PSpeed = isDefined(self.PSpeed) ? undefined : true;
-    if(self.PSpeed) 
+    if(isDefined(self.PSpeed)) 
         self iPrintLn("x2 Movement ^2Enabled");
     else 
     { 
-        self iPrintLn("x2 Movement ^1Disabled"); self setMoveSpeedScale(1);
+        self iPrintLn("x2 Movement ^1Disabled"); 
+        self setMoveSpeedScale(1);
     }
-    while(isDefined(self.PSpeed)){
+    while(isDefined(self.PSpeed))
+    {
         self SetMoveSpeedScale(2);
         wait .01;
     }
@@ -231,14 +211,14 @@ PSpeed()
 ToggleKillAura()
 {
     self.killAura = isDefined(self.killAura) ? undefined: true;
-    if(self.killAura)
+    if(isDefined(self.killAura))
     {
         self thread KillAura();
         self iPrintLn("Kill Aura ^2Enabled");
     }
     else
     {
-        self notify("end_kill_aura");
+        self notify(#"end_kill_aura");
         self iPrintLn("Kill Aura ^1Disabled");
     }
 }
@@ -249,9 +229,8 @@ ReturnAIArray()
 }
 KillAura()//Shaolin Shuffle Glitch on BO4??
 {
+    self endon("disconnect", "end_game");
     self endon("end_kill_aura");
-    self endon("disconnect");
-
     for(;;)
     {
         zombies = GetAITeamArray(level.zombie_team);
@@ -297,7 +276,6 @@ SetFOV(Value)
     setDvar("cg_fov", Value);
     self iPrintLn("^4FOV Set To: ^1"+Value);
 }
-
 BO4_OpenAllDoors()
 {
 	setdvar(#"zombie_unlock_all", 1);
@@ -345,4 +323,10 @@ BO4_OpenAllDoors()
 	wait(1);
 	setdvar(#"zombie_unlock_all", 0);
     self iPrintLn("Doors ^2Opened");
+}
+
+GivePlayerPerk(perkName,player)
+{
+    if(player hasPerk(perkName)){ player notify(perkName+"_stop");}
+    else{ player thread zm_perks::wait_give_perk(perkName);}
 }

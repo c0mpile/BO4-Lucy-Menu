@@ -16,8 +16,9 @@
   <h3 align="center">The Lucy Menu</h3>
 
   <p align="center">
-	A Free, Open Source, Fully Maintained BO4 GSC Mod Menu for PC.<br>For Battle.net, and Shield Client
+	A Free, Open Source, Fully Maintained BO4 GSC Mod Menu for PC & PS4.<br>For Battle.net, Shield Client & Homebrew PS4 Consoles!
     <br />
+	  <h1 align="center">Alternate Fork of T7 Compiler: https://github.com/AuroraDoesCode/t7-compiler-custom (Should work on BO3, BO4, and Cold War.)</h1>
     <a href="https://github.com/TheUnknownCod3r/BO4-Lucy-Menu/issues">Report Bug</a>
     ·
     <a href="https://github.com/TheUnknownCod3r/BO4-Lucy-Menu/issues">Request Feature</a>
@@ -48,25 +49,23 @@
 
 ### Prerequisites
 
-To use this Mod Menu, you must have Atian Cod Tools.
-You can download Atian Tools [Here](https://github.com/ate47/atian-cod-tools/releases)
+To use this Mod Menu, ensure you have T7 Compiler installed, link above, and download the Frontend: https://github.com/AuroraDoesCode/Black-Ops-GSC-Compiler-Frontend
 These Instructions Apply to BOTH Battle.net, and Shield Client.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
 
 
-<!-- USAGE EXAMPLES -->
 ## Usage
-	To use The Mod Menu, The following instructions can be used with ease. 
+Video Guide located [Here](https://www.youtube.com/watch?v=h_XE8kQIttc), or for a text guide, The following instructions can be used with ease. 
 	
 	1. Download a Compiled Version of the Menu from Releases, and save it to your desktop.
 	
-	2. Open the zip you downloaded for Atian Tools, and extract the folder inside to your desktop.
+	2. Download and Extract T8 Compiler GUI from https://github.com/AuroraDoesCode/Black-Ops-GSC-Compiler-Frontend, then open T8 Compiler GUI.
 
- 	3. Open Atian Tools via ACTS-UI inside the Atian Tools Folder, and click GSC Inject. In the first box, click Open File, go to your Desktop, and click the compiled.gscc you downloaded from Lucy Menu Releases, and click load. In the second box, change the hook link from scripts/core_common/load_shared.gsc to scripts\zm_common\load.gsc.
+ 	3. Inside T8 Compiler GUI, hit Load Script, and load the Compiled.gscc you downloaded from the releases section. It will auto Populate on the right. Make sure the mode is "ZOMBIES"!
 	
- 	4. Load Black Ops 4, Go into a Zombies private match Lobby, and Click "Inject PC Script". If successful, Atian Tools will confirm the Script was injected successfully.
+ 	4. Load Black Ops 4, Go into a Zombies private match Lobby, and Click "Inject GSCC". If successful, You will get a popup box telling you GSC Injected successfully.
 	
 	5. Once the game loads, You should be able to Aim and Knife to open the menu. Aim to Scroll Up, Shoot to Scroll Down. F To Select, Melee to go Back. For controllers, this is LT & RS to open, LT to Scroll Up, RT to scroll Down, X to Select, Melee go back.
 
@@ -102,6 +101,30 @@ Contributions by the community are welcome, as are Bug Fixes, and suggestions. I
 <p align="right">(<a href="#top">back to top</a>)</p>
 
 ## Changelog
+
+Version 1.5.0
+<details>
+	<summary>
+		Version 1.5.0
+	</summary>
+
+	- Change Kills_Loaded to hash value, which doesnt error, fix #33 & others
+	- Overhaul entire menu to look cleaner, function better, take up less resources overrall, and removed some useless things
+	- Add Perk Selection Menu
+	- Fix Unlock All on all maps other than Voyage, which worked as intended. Close #48 & #49
+	- Various other code cleanups, to make future maintenance easier.
+	- PS4 Support (Thanks Muzzman) <3
+</details>
+
+Version 1.4.8
+<details>
+	<summary>
+		Version 1.4.8
+	</summary>
+
+	- Fix Missing Challenge in Unlock All Camos
+	- Various changes.
+</details>
 
 Version 1.4.7
 <details>
@@ -277,6 +300,12 @@ This wouldn't be possible without the following people
   	Updated Raw files I used for the menu, as well as the XP Modifier Initial code, and more.
 * [Ori-Jakob](https://github.com/Ori-Jakob)
 	Updated Unlimited Ammo, Demi God, and Score Only Increase Function
+* [Jek47](https://www.github.com/Jek47/)
+  	The GUI for T8 Compiler.
+* [Muzzman](https://discord.gg/muzzman)
+  	Compiled for PS4 and Tested.
+* [ZombieSlayaMr](https://www.youtube.com/@zombieslayamr)
+  	Provided the video guide for code Injection
 
 * several community members supplied the unhashed weapon names. 
 

@@ -22,19 +22,12 @@ thirdperson()
         self setclientthirdperson(0);
 }
 
-PlayEESong()
-{
-    level thread zm_audio::sndmusicsystem_stopandflush();
-	waitframe(1);
-	level thread zm_audio::sndmusicsystem_playstate("ee_song");
-}
-
-PlayEE2Song()
+PlayAudioToPlayers(songName)
 {
     level thread zm_audio::sndmusicsystem_stopandflush();
     waitframe(1);
-    level thread zm_audio::sndmusicsystem_playstate("ee_song_2");
-}
+    level thread zm_audio::sndmusicsystem_playstate(songName);
+} 
 
 bo4_toggleaimbot()
 {
@@ -144,7 +137,8 @@ Multijump(currentNum = 0)
 
 FloatingZombies()
 {
-    if(!isDefined(self.FloatingZombies))
+    self.FloatingZombies = isDefined(self.FloatingZombies) ? undefined : true;
+    if(self.FloatingZombies)
     {
         self.FloatingZombies = true;
         setDvar("phys_gravity", 100);
